@@ -1,0 +1,113 @@
+name: Build my APK
+on:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: MetrolistGroup/Metrolist
+          ref: v14.2.1
+          submodules: recursive
+      - name: Apply my changes
+        run: |
+          base64 -d <<'END' > my.patch
+          LS0tIGEvYW5kcm9pZEFwcC9idWlsZC5ncmFkbGUua3RzCisrKyBiL2FuZHJvaWRBcHAvYnVpbGQu
+          Z3JhZGxlLmt0cwpAQCAtMzY2LDcgKzM2Niw3IEBACiAgICAgfQogCiAgICAgZGVmYXVsdENvbmZp
+          ZyB7Ci0gICAgICAgIGFwcGxpY2F0aW9uSWQgPSAiY29tLm1ldHJvbGlzdC5tdXNpYyIKKyAgICAg
+          ICAgYXBwbGljYXRpb25JZCA9ICJjb20ubXltdXNpYy5hcHAiCiAgICAgICAgIG1pblNkayA9IDI0
+          CiAgICAgICAgIHRhcmdldFNkayA9IDM3CiAgICAgICAgIHZlcnNpb25Db2RlID0gMTU4Ci0tLSBh
+          L3NoYXJlZC9zcmMvY29tbW9uTWFpbi9rb3RsaW4vY29tL21ldHJvbGlzdC9zaGFyZWQvdWkvbmF2
+          aWdhdGlvbi9GbG9hdGluZ05hdmlnYXRpb25CYXIua3QKKysrIGIvc2hhcmVkL3NyYy9jb21tb25N
+          YWluL2tvdGxpbi9jb20vbWV0cm9saXN0L3NoYXJlZC91aS9uYXZpZ2F0aW9uL0Zsb2F0aW5nTmF2
+          aWdhdGlvbkJhci5rdApAQCAtMzcsNyArMzcsMTAgQEAKIGltcG9ydCBhbmRyb2lkeC5jb21wb3Nl
+          LnJ1bnRpbWUucmVtZW1iZXIKIGltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnVpLkFsaWdubWVudAog
+          aW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkuTW9kaWZpZXIKK2ltcG9ydCBhbmRyb2lkeC5jb21w
+          b3NlLmZvdW5kYXRpb24uQm9yZGVyU3Ryb2tlCiBpbXBvcnQgYW5kcm9pZHguY29tcG9zZS51aS5k
+          cmF3LmNsaXAKK2ltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnVpLmdyYXBoaWNzLkJydXNoCitpbXBv
+          cnQgYW5kcm9pZHguY29tcG9zZS51aS5ncmFwaGljcy5Db2xvcgogaW1wb3J0IGFuZHJvaWR4LmNv
+          bXBvc2UudWkubGF5b3V0Lm9uU2l6ZUNoYW5nZWQKIGltcG9ydCBhbmRyb2lkeC5jb21wb3NlLnVp
+          LnBsYXRmb3JtLkxvY2FsRGVuc2l0eQogaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UudWkuc2VtYW50
+          aWNzLlJvbGUKQEAgLTEwNSw5ICsxMDgsMTAgQEAKICAgICAgICAgU3VyZmFjZSgKICAgICAgICAg
+          ICAgIG1vZGlmaWVyID0gTW9kaWZpZXIud3JhcENvbnRlbnRXaWR0aCgpLmhlaWdodChGbG9hdGlu
+          Z0JhckhlaWdodCksCiAgICAgICAgICAgICBzaGFwZSA9IENpcmNsZVNoYXBlLAotICAgICAgICAg
+          ICAgY29sb3IgPSBNYXRlcmlhbFRoZW1lLmNvbG9yU2NoZW1lLnN1cmZhY2VDb250YWluZXIsCisg
+          ICAgICAgICAgICBjb2xvciA9IE1hdGVyaWFsVGhlbWUuY29sb3JTY2hlbWUuc3VyZmFjZUNvbnRh
+          aW5lci5jb3B5KGFscGhhID0gMC43MmYpLAorICAgICAgICAgICAgYm9yZGVyID0gZ2xhc3NCb3Jk
+          ZXIoKSwKICAgICAgICAgICAgIGNvbnRlbnRDb2xvciA9IE1hdGVyaWFsVGhlbWUuY29sb3JTY2hl
+          bWUub25TdXJmYWNlLAotICAgICAgICAgICAgc2hhZG93RWxldmF0aW9uID0gRmxvYXRpbmdCYXJT
+          aGFkb3csCisgICAgICAgICAgICBzaGFkb3dFbGV2YXRpb24gPSAwLmRwLAogICAgICAgICApIHsK
+          ICAgICAgICAgICAgIFJvdygKICAgICAgICAgICAgICAgICBtb2RpZmllciA9IE1vZGlmaWVyLndy
+          YXBDb250ZW50V2lkdGgoKS5wYWRkaW5nKGhvcml6b250YWwgPSA4LmRwKSwKQEAgLTEyOCw3ICsx
+          MzIsNyBAQAogICAgICAgICBpZiAoc2VwYXJhdGVJdGVtICE9IG51bGwpIHsKICAgICAgICAgICAg
+          IHZhbCBzZWxlY3RlZCA9IHNlcGFyYXRlSXRlbS5rZXkgPT0gc2VsZWN0ZWRLZXkKICAgICAgICAg
+          ICAgIHZhbCBjb250YWluZXIgYnkgYW5pbWF0ZUNvbG9yQXNTdGF0ZSgKLSAgICAgICAgICAgICAg
+          ICBpZiAoc2VsZWN0ZWQpIE1hdGVyaWFsVGhlbWUuY29sb3JTY2hlbWUuc2Vjb25kYXJ5Q29udGFp
+          bmVyIGVsc2UgTWF0ZXJpYWxUaGVtZS5jb2xvclNjaGVtZS5zdXJmYWNlQ29udGFpbmVyLAorICAg
+          ICAgICAgICAgICAgIGlmIChzZWxlY3RlZCkgTWF0ZXJpYWxUaGVtZS5jb2xvclNjaGVtZS5zZWNv
+          bmRhcnlDb250YWluZXIgZWxzZSBNYXRlcmlhbFRoZW1lLmNvbG9yU2NoZW1lLnN1cmZhY2VDb250
+          YWluZXIuY29weShhbHBoYSA9IDAuNzJmKSwKICAgICAgICAgICAgICAgICBsYWJlbCA9ICJmbG9h
+          dGluZ1NlYXJjaENvbnRhaW5lciIsCiAgICAgICAgICAgICApCiAgICAgICAgICAgICB2YWwgY29u
+          dGVudCBieSBhbmltYXRlQ29sb3JBc1N0YXRlKApAQCAtMTQwLDggKzE0NCw5IEBACiAgICAgICAg
+          ICAgICAgICAgbW9kaWZpZXIgPSBNb2RpZmllci5zaXplKEZsb2F0aW5nQmFySGVpZ2h0KS50aGVu
+          KGl0ZW1Nb2RpZmllcihzZXBhcmF0ZUl0ZW0ua2V5KSksCiAgICAgICAgICAgICAgICAgc2hhcGUg
+          PSBDaXJjbGVTaGFwZSwKICAgICAgICAgICAgICAgICBjb2xvciA9IGNvbnRhaW5lciwKKyAgICAg
+          ICAgICAgICAgICBib3JkZXIgPSBnbGFzc0JvcmRlcigpLAogICAgICAgICAgICAgICAgIGNvbnRl
+          bnRDb2xvciA9IGNvbnRlbnQsCi0gICAgICAgICAgICAgICAgc2hhZG93RWxldmF0aW9uID0gRmxv
+          YXRpbmdCYXJTaGFkb3csCisgICAgICAgICAgICAgICAgc2hhZG93RWxldmF0aW9uID0gMC5kcCwK
+          ICAgICAgICAgICAgICkgewogICAgICAgICAgICAgICAgIEJveChjb250ZW50QWxpZ25tZW50ID0g
+          QWxpZ25tZW50LkNlbnRlciwgbW9kaWZpZXIgPSBNb2RpZmllci5maWxsTWF4U2l6ZSgpKSB7CiAg
+          ICAgICAgICAgICAgICAgICAgIEljb24oCkBAIC0yMDYsMyArMjExLDEwIEBACiAgICAgICAgICkK
+          ICAgICB9CiB9CisKKy8qKiBCcmlnaHQgdG9wIGVkZ2UgZmFkaW5nIGRvd24sIGxpa2UgbGlnaHQg
+          Y2F0Y2hpbmcgdGhlIHJpbSBvZiBnbGFzcy4gKi8KK3ByaXZhdGUgZnVuIGdsYXNzQm9yZGVyKCkg
+          PQorICAgIEJvcmRlclN0cm9rZSgKKyAgICAgICAgMS5kcCwKKyAgICAgICAgQnJ1c2gudmVydGlj
+          YWxHcmFkaWVudChsaXN0T2YoQ29sb3IuV2hpdGUuY29weShhbHBoYSA9IDAuNDVmKSwgQ29sb3Iu
+          V2hpdGUuY29weShhbHBoYSA9IDAuMDVmKSkpLAorICAgICkKLS0tIGEvc2hhcmVkL3NyYy9jb21t
+          b25NYWluL2tvdGxpbi9jb20vbWV0cm9saXN0L3NoYXJlZC91aS9jb21wb25lbnRzL2x5cmljcy9M
+          aW5lcy5rdAorKysgYi9zaGFyZWQvc3JjL2NvbW1vbk1haW4va290bGluL2NvbS9tZXRyb2xpc3Qv
+          c2hhcmVkL3VpL2NvbXBvbmVudHMvbHlyaWNzL0xpbmVzLmt0CkBAIC03LDYgKzcsOSBAQAogCiBw
+          YWNrYWdlIGNvbS5tZXRyb2xpc3Quc2hhcmVkLnVpLmNvbXBvbmVudHMubHlyaWNzCiAKK2ltcG9y
+          dCBhbmRyb2lkeC5jb21wb3NlLnVpLmRyYXcuYmx1cgoraW1wb3J0IGFuZHJvaWR4LmNvbXBvc2Uu
+          dWkuZHJhdy5CbHVycmVkRWRnZVRyZWF0bWVudAoraW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuYW5p
+          bWF0aW9uLmNvcmUuYW5pbWF0ZURwQXNTdGF0ZQogaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuYW5p
+          bWF0aW9uLmNvcmUuQW5pbWF0YWJsZQogaW1wb3J0IGFuZHJvaWR4LmNvbXBvc2UuYW5pbWF0aW9u
+          LmNvcmUuQW5pbWF0aW9uVmVjdG9yMUQKIGltcG9ydCBhbmRyb2lkeC5jb21wb3NlLmFuaW1hdGlv
+          bi5jb3JlLkVhc2luZwpAQCAtMzc0LDcgKzM3Nyw3IEBACiAgICAgdmFsIHNlY29uZGFyeVdvcmRz
+          ID0gcHJlcC5zZWNvbmRhcnlXb3JkcwogICAgIHZhbCBhbmltYXRpb25TdHlsZSA9IHByZXAuYW5p
+          bWF0aW9uU3R5bGUKICAgICB2YWwgaXNXb3JkQW5pbWF0aW9uRW5hYmxlZCA9IHByZXAuaXNXb3Jk
+          QW5pbWF0aW9uRW5hYmxlZAotICAgIHZhbCBjb2xvciA9IGlmIChpc0FjdGl2ZSkgdGV4dENvbG9y
+          IGVsc2UgdGV4dENvbG9yLmNvcHkoYWxwaGEgPSAwLjM1ZikKKyAgICB2YWwgY29sb3IgPSBpZiAo
+          aXNBY3RpdmUpIHRleHRDb2xvciBlbHNlIHRleHRDb2xvci5jb3B5KGFscGhhID0gMC4yOGYpCiAg
+          ICAgdmFsIHNlY29uZGFyeVRleHQgPSBwcmVwLnNlY29uZGFyeVRleHQKICAgICB2YWwgdHJhbnNs
+          YXRpb24gPSBwcmVwLnRyYW5zbGF0aW9uCiAgICAgdmFsIGRpc3BsYXlUZXh0ID0gcHJlcC5kaXNw
+          bGF5VGV4dApAQCAtNDU1LDExICs0NTgsMTcgQEAKICAgICAgICAgICAgIH0KICAgICAgICAgfQog
+          CisgICAgdmFsIGluYWN0aXZlQmx1ciBieSBhbmltYXRlRHBBc1N0YXRlKAorICAgICAgICBpZiAo
+          aXNBY3RpdmUgfHwgbWFpbkxpbmVPbmx5IHx8ICFmaWxsV2lkdGgpIDAuZHAgZWxzZSAxLjUuZHAs
+          CisgICAgICAgIGxhYmVsID0gImx5cmljc0luYWN0aXZlQmx1ciIsCisgICAgKQogICAgIENvbHVt
+          bigKICAgICAgICAgbW9kaWZpZXIgPQogICAgICAgICAgICAgTW9kaWZpZXIKICAgICAgICAgICAg
+          ICAgICAud2lkdGhJbihtYXggPSA4MDAuZHApCiAgICAgICAgICAgICAgICAgLnRoZW4oaWYgKGZp
+          bGxXaWR0aCkgTW9kaWZpZXIuZmlsbE1heFdpZHRoKCkgZWxzZSBNb2RpZmllci53aWR0aChjb250
+          ZW50V2lkdGguY29lcmNlQXRNb3N0KDgwMC5kcCkpKQorICAgICAgICAgICAgICAgIC8vIFNvZnQg
+          Zm9jdXMgb24gaW5hY3RpdmUgbGluZXMgKEFuZHJvaWQgMTIrOyBpZ25vcmVkIG9uIG9sZGVyIHZl
+          cnNpb25zKS4KKyAgICAgICAgICAgICAgICAuYmx1cihpbmFjdGl2ZUJsdXIsIEJsdXJyZWRFZGdl
+          VHJlYXRtZW50LlVuYm91bmRlZCkKICAgICAgICAgICAgICAgICAuaGVpZ2h0SW4obWluID0gcmVz
+          ZXJ2ZWRIZWlnaHQpLAogICAgICAgICBob3Jpem9udGFsQWxpZ25tZW50ID0gQWxpZ25tZW50LkNl
+          bnRlckhvcml6b250YWxseSwKICAgICApIHsK
+          END
+          git apply my.patch
+          sed -i '/^org.gradle.java.home=/d' gradle.properties
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build
+        run: |
+          yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
+          chmod +x gradlew
+          ./gradlew :androidApp:assembleStandardDebug --no-daemon
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: my-apk
+          path: androidApp/build/outputs/apk/standard/debug/*.apk
